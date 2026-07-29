@@ -1,2 +1,2 @@
-# install via py -m pip install -r requirements.txt
+# install via python3 -m pip install -r requirements.txt
 watchdog
