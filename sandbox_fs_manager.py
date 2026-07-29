@@ -2650,7 +2650,6 @@ def generate_source_tinycore(source_path, release="15.x", arch="x86_64"):
 def init_rootfs_tinycore(rootfs_path, release="15.x", arch="x86_64", source=None):
     """
     Deploys a raw, native Tiny Core runtime image straight into the target rootfs.
-    Generates a true root-level /init script to align with your engine's loader.
     """
     os.makedirs(rootfs_path.path, exist_ok=True)
     # Sanitize framework None pass-throughs
@@ -2759,7 +2758,7 @@ def init_rootfs_tinycore(rootfs_path, release="15.x", arch="x86_64", source=None
 #    os.chmod(init_script_path, 0o755)
 
     print(f"\n[SUCCESS] Tiny Core image successfully deployed to root!")
-    print(f"-> Ready for execution via your manager's chroot setup.")
+    #print(f"-> Ready for execution via your manager's chroot setup.")
     return 0
 
 def generate_source_crux(source_path, release="latest", arch="x86_64"):
