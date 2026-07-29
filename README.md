@@ -1,28 +1,84 @@
 # SDLinuxBox
-A sandbox made for linux
+A shared-kernel sandbox made for Linux
 
-How to get help menu:
-`sudo py sandbox_fs_manager.py init --help`
+## Rootfs initialization
+How to get help for rootfs initalization:
+```bash
+sudo py sandbox_fs_manager.py init --help
+```
 
 To create a sandbox rootfs. Run:
-`sudo py sandbox_fs_manager.py init --rootfs /mnt/MyDebianSandbox --distrotype debian`
+```bash
+sudo py sandbox_fs_manager.py init --rootfs /mnt/MyDebianSandbox --distrotype debian
+```
 > [!NOTE]
-> Debian boxes are only available on debian
-
-
+> Debian boxes are only available on Debian
 
 To get a list of available distrotypes. Run:
-`sudo py sandbox_fs_manager.py init --distrotype list`
+```bash
+sudo py sandbox_fs_manager.py init --distrotype list
+```
 
-
-
+## Starting your sandbox
 To start a sandbox. Run:
-`sudo py sandbox.py /bin/bash --rootfs /mnt/MyDebianSandbox`
-List of allowed parameters:
-`--no-unshare`: Disables usage of unshare
-`--root`: Runs sandbox as root
-`--disable-networking`: Disables networking
+```bash
+sudo py sandbox.py /bin/bash --rootfs /mnt/MyDebianSandbox
+```
+Available parameters:
+- `--no-unshare`: Disables usage of `unshare`
+- `--root`: Runs the sandbox process as root (superuser) inside the sandbox.
+- `--disable-networking`: Disables networking
 
+> [!WARNING]
+> `--no-unshare` disables Linux namespaces. This reduces isolation by exposing host resources such as the process list and may allow sandbox processes to interact with host processes.
+>
+> `--root` runs the sandbox process as root (superuser) inside the sandbox. Only use this with trusted rootfs contents and commands.
 
-How to start a SYS emulator:
-`sudo py sys_emulator_start.py /mnt/MyDebianSandbox`
+How to start a `/sys/` emulator:
+```bash
+sudo py sys_emulator_start.py /mnt/MyDebianSandbox
+```
+
+## GUI and audio
+To enable X11 passthrough use:
+```bash
+sudo -E py sandbox_fs_manager.py enable-x11 --rootfs /mnt/MyDebianSandbox
+```
+
+> [!NOTE]
+> Passthrough settings get reset on reboot
+
+Wayland passthrough is supported through:
+```bash
+sudo -E py sandbox_fs_manager.py enable-wayland --rootfs /mnt/MyDebianSandbox
+```
+
+Audio passthrough is only supported on PulseAudio:
+```bash
+sudo -E py sandbox_fs_manager.py enable-pulseaudio --rootfs /mnt/MyDebianSandbox
+```
+
+## Device passthrough
+To passthrough a device from `/dev/`
+```bash
+sudo py sandbox_fs_manager.py add-dev sda --rootfs /mnt/MyDebianSandbox
+```
+Where `sda` is replaced with the device name.
+
+To remove a `/dev/` passthrough run:
+```bash
+sudo py sandbox_fs_manager.py remove-dev sda --rootfs /mnt/MyDebianSandbox
+```
+Where `sda` is replaced with the device name.
+
+To enable `/sys/` passthrough run:
+```bash
+sudo py sandbox_fs_manager.py enable-sys --rootfs /mnt/MyDebianSandbox
+```
+> [!WARNING]
+> Enabling `/sys/` passthrough is insecure because it exposes host kernel interfaces.
+
+To disable `/sys/` passthrough run:
+```bash
+sudo py sandbox_fs_manager.py disable-sys --rootfs /mnt/MyDebianSandbox
+```
