@@ -1,0 +1,145 @@
+name: Bug report
+description: Report a problem with SDLinuxBox
+title: "[BUG] "
+labels:
+  - bug
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug!
+
+        Please include the exact command used and enough environment details to reproduce the issue.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe what happened and what you expected to happen.
+      placeholder: |
+        What happened?
+
+        What did you expect instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Provide the steps needed to reproduce the issue.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: command
+    attributes:
+      label: Command used
+      description: Paste the exact SDLinuxBox command you ran.
+      render: bash
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: SDLinuxBox version / commit
+      description: Enter the release version or git commit.
+      placeholder: "Example: v1.0.0 or commit hash"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install_method
+    attributes:
+      label: Installation method
+      options:
+        - Git clone
+        - Release archive
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: host_os
+    attributes:
+      label: Host OS
+      description: Operating system running SDLinuxBox.
+      placeholder: "Example: Debian 13, Ubuntu 24.04, Arch Linux"
+    validations:
+      required: true
+
+  - type: input
+    id: host_arch
+    attributes:
+      label: Host architecture
+      placeholder: "Example: x86_64, i386, ARM64"
+    validations:
+      required: true
+
+  - type: input
+    id: python_version
+    attributes:
+      label: Python version
+      placeholder: "Example: Python 3.13.5"
+    validations:
+      required: true
+
+  - type: input
+    id: distrotype
+    attributes:
+      label: Distrotype
+      description: The distrotype used when creating the sandbox.
+      placeholder: "Example: debian, alpine, chromeos, SLS"
+    validations:
+      required: true
+
+  - type: textarea
+    id: rootfs
+    attributes:
+      label: Rootfs information
+      description: Explain how the rootfs was created and if it was manually modified.
+      placeholder: |
+        Rootfs creation command:
+
+        Was the rootfs modified manually?
+        If yes, what changed?
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / error output
+      description: Paste the complete error output.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional information
+      description: Anything else that may help debug the issue.
+      placeholder: |
+        Screenshots
+        Extra logs
+        Recent changes
+        Related issues
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues before creating this issue
+          required: true
+        - label: I included the exact command used
+          required: true
+        - label: I included logs/error output
+          required: true
+        - label: I tested with the latest SDLinuxBox version
+          required: true
