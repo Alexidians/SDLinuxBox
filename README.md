@@ -22,3 +22,7 @@ List of allowed parameters:
 `--no-unshare`: Disables usage of unshare
 `--root`: Runs sandbox as root
 `--disable-networking`: Disables networking
+
+
+How to start a SYS emulator:
+`sudo py sys_emulator_start.py /mnt/MyDebianSandbox`
