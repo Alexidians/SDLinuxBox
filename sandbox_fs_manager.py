@@ -4191,7 +4191,10 @@ init --distrotype list
             if args.distrotype == "list":
                 print("List of distrotypes:")
                 for item in BUILDER_MAP:
-                    print(" " + item)
+                    if "notes" in BUILDER_MAP[item]:
+                        print(" " + item + ": " + BUILDER_MAP[item]["notes"])
+                    else:
+                        print(" " + item)
                 return 0
 
             return init_rootfs(rootfs, distro=args.distro, distrotype=args.distrotype, arch=args.arch, repair_after=not args.no_repair)
