@@ -9,8 +9,13 @@ sudo py sandbox_fs_manager.py init --help
 
 To create a sandbox rootfs. Run:
 ```bash
-sudo py sandbox_fs_manager.py init --rootfs /mnt/MyDebianSandbox --distrotype debian
+sudo py sandbox_fs_manager.py init --rootfs /mnt/MyDebianSandbox --distrotype debian --distro bookworm
 ```
+Available arguments:
+- `--rootfs` The rootfs where the sandbox will be stored
+- `--distrotype` The linux distro to use
+- `--distro` The version of the selected distro. E.g bookworm for debian
+  
 > [!NOTE]
 > Debian boxes are only available on Debian
 
