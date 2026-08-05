@@ -2901,7 +2901,7 @@ def init_rootfs_crux(rootfs_path, release="latest", arch="x86_64", source=None):
 #        init_path = os.path.join(rootfs_path.path, "init")
 #        with open(init_path, "w") as f:
 #            f.write(init_script_content)
-        os.chmod(init_path, 0o755)
+#        os.chmod(init_path, 0o755)
 
         log("[INFO] Adding User...")
         add_user(rootfs_path, "user", "resu")
@@ -3577,6 +3577,79 @@ export XDG_RUNTIME_DIR=/run
             except OSError:
                 pass
 
+def generate_source_chimera(source_path, release=None, arch=None):
+    log("Preparing...")
+    if arch == None:
+        arch = DEFAULT_ARCH
+    if not release:
+        release = "20251220"
+    arch_map = {
+    "x86_64": "x86_64",
+    "amd64": "x86_64",
+    "aarch64": "aarch64",
+    "arm64": "aarch64",
+    "riscv64": "riscv64",
+    "loongarch64": "loongarch64",
+    "ppc": "ppc",
+    "powerpc": "ppc",
+    "ppc64": "ppc64",
+    "ppc64le": "ppc64le",
+}
+    arch = arch_map.get(arch, None)
+    if not arch:
+        raise RuntimeError("INVALID ARCH!!!")
+    release_num = release.split("/")[-1]
+    log("Generating url...")
+    url = "https://repo.chimera-linux.org/live/" + release + "/chimera-linux-" + arch + "-ROOTFS-" + release_num + "-full.tar.gz"
+    log("Downloading source from " + url)
+    run_command(["wget", "-O", source_path, url])
+    log("Source Downloaded!")
+    
+
+def init_rootfs_chimera(rootfs, release=None, arch=None, source=None):
+    log("Preparing...")
+    if arch == None:
+        arch = DEFAULT_ARCH
+    if not release:
+        release = "20251220"
+    arch_map = {
+    "x86_64": "x86_64",
+    "amd64": "x86_64",
+    "aarch64": "aarch64",
+    "arm64": "aarch64",
+    "riscv64": "riscv64",
+    "loongarch64": "loongarch64",
+    "ppc": "ppc",
+    "powerpc": "ppc",
+    "ppc64": "ppc64",
+    "ppc64le": "ppc64le",
+}
+    arch = arch_map.get(arch, None)
+    if not arch:
+        raise RuntimeError("INVALID ARCH!!!")
+    os.makedirs(rootfs.path)
+    log("Preparing to build Chimeraos " + release + " on " + arch + " architecture")
+    can_delete_source = None
+    if source:
+        log("Building from source...")
+        can_delete_source = False
+    else:
+        log("Preparing to build source...")
+        source_tmp_path = os.path.join(TMP_DIR_FILES, "chimeraos_source_" + str(uuid.uuid4()) + ".tar.gz")
+        source = source_tmp_path
+        log("Fetching source...")
+        generate_source_chimera(source, release, arch)
+        print("Source ready!")
+        can_delete_source = True
+    log("Extracting source files...")
+    extract_tar_with_progress(source, rootfs.path)
+    log("ChimeraOS build finished.")
+    log("Running cleanup...")
+    if can_delete_source:
+        log("Removing temporary source...")
+        os.remove(source)
+        log("Removed temporary source.")
+
 BUILDER_MAP = {
     "debian": {
         "notes": "Only supports the current debian distro you are on.",
@@ -3744,6 +3817,17 @@ BUILDER_MAP = {
             "func": generate_source_chromeos
         }
     },
+    "chimeraos": {
+        "notes": "Uses a tarball.",
+        "init_rootfs": {
+            "kwargs": {"rootfs": "{rootfs}", "release": "{distro}", "arch": "{arch}", "source": "{source}"},
+            "func": init_rootfs_chimera
+        },
+        "generate_source": {
+            "kwargs": {"source_path": "{source_path}", "release": "{distro}", "arch": "{arch}"},
+            "func": generate_source_chimera
+        },
+    }
 }
 
 
