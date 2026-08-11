@@ -3650,6 +3650,14 @@ def init_rootfs_chimera(rootfs, release=None, arch=None, source=None):
         os.remove(source)
         log("Removed temporary source.")
 
+def init_rootfs_tar(rootfs, source=None):
+    log("Preparing...")
+    if not source:
+        raise ValueError("No source provided! (REQUIRED FOR .TAR)")
+    log("Extracting .tar")
+    extract_tar_with_progress(source, rootfs.path)
+    log("Tar extracted!")
+
 BUILDER_MAP = {
     "debian": {
         "notes": "Only supports the current debian distro you are on.",
@@ -3827,6 +3835,13 @@ BUILDER_MAP = {
             "kwargs": {"source_path": "{source_path}", "release": "{distro}", "arch": "{arch}"},
             "func": generate_source_chimera
         },
+    },
+    "tar": {
+        "notes": "Create a rootfs with a source tarball.",
+        "init_rootfs": {
+            "kwargs": {"rootfs": "{rootfs}", "source": "{source}"},
+            "func": init_rootfs_tar
+        }
     }
 }
 
